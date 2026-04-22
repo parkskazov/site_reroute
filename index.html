@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Простые кнопки | Плашка с ссылками</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* Градиентный фон из задания */
+            background: linear-gradient(135deg, #1e4a2f 0%, #0e2a1a 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: system-ui, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            padding: 20px;
+        }
+
+        /* Белая плашка с закруглениями */
+        .card {
+            background-color: #ffffff;
+            border-radius: 48px;        /* крупные закругления */
+            padding: 40px 32px;
+            /* Новая тень по требованию: 0 20px 35px rgba(0,0,0,0.4) */
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.4);
+            max-width: 550px;
+            width: 100%;
+            transition: all 0.2s ease;
+        }
+
+        /* Контейнер для кнопок: колонка на узких, ряд на широких */
+        .buttons-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 24px;
+        }
+
+        /* Стиль обеих кнопок (ссылки выглядят как кнопки) */
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            font-size: 1.35rem;
+            font-weight: 600;
+            padding: 14px 32px;
+            min-width: 200px;
+            text-align: center;
+            border-radius: 60px;         /* сильно скруглённые кнопки */
+            background-color: #5f8b4c;   /* заданный цвет */
+            color: white;                /* текст белый */
+            letter-spacing: 0.3px;
+            transition: all 0.08s linear;
+            box-shadow: 0 4px 0 #2a4b1e; /* плоская тень снизу */
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* Эффект при нажатии — кнопка "продавливается" */
+        .btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #2a4b1e;
+        }
+
+        /* Эффект при наведении — чуть светлее фон, тень сохраняется */
+        .btn:hover {
+            background-color: #6ea056;
+            box-shadow: 0 4px 0 #2a4b1e;
+        }
+
+        /* Адаптация для маленьких экранов */
+        @media (max-width: 480px) {
+            .card {
+                padding: 30px 20px;
+                border-radius: 36px;
+            }
+            .btn {
+                width: 100%;
+                padding: 14px 16px;
+                font-size: 1.2rem;
+                min-width: unset;
+            }
+            .buttons-group {
+                gap: 18px;
+            }
+        }
+
+        /* Средние экраны */
+        @media (min-width: 481px) and (max-width: 650px) {
+            .btn {
+                padding: 14px 24px;
+                min-width: 180px;
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Если пользователь предпочитает меньше анимации */
+        @media (prefers-reduced-motion: reduce) {
+            .btn {
+                transition: none;
+            }
+            .btn:active {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="buttons-group">
+            <!-- Кнопка "сайт с игрой" -->
+            <a href="https://parkskazov.github.io/site/" class="btn" target="_blank" rel="noopener noreferrer">
+                🎮 сайт с игрой
+            </a>
+            <!-- Кнопка "исходный код" -->
+            <a href="https://github.com/parkskazov/site" class="btn" target="_blank" rel="noopener noreferrer">
+                📄 исходный код
+            </a>
+        </div>
+    </div>
+</body>
+</html>
